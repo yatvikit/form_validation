@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .con{
+            display: flex;
+            gap:10px;
+        }
+        img{
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="con">
+        <input type="text" placeholder="Enter uid" onblur="valuid(this)" />
+        <img src="tk.jpg" style="display: none;"/>
+        <img src="x.jpg" style="display: none;"/>
+
+    </div>
+
+     <div class="con">
+        <input type="text" placeholder="Enter phno" onblur="valphno(this)" />
+        <img src="tk.jpg" style="display: none;"/>
+        <img src="x.jpg" style="display: none;"/>
+
+    </div>
+     <div class="con">
+        <input type="text" placeholder="Enter email" onblur="valemail(this)" />
+        <img src="tk.jpg" style="display: none;"/>
+        <img src="x.jpg" style="display: none;"/>
+
+    </div>
+    <script>
+        let imgr=document.getElementsByTagName("img")
+        function valuid(ipr)
+        {
+            if(/^[A-Z][a-zA-Z0-9]{4,}$/.test(ipr.value))
+        {
+            imgr[0].style.display="block"
+             imgr[1].style.display="none"
+        }
+        else
+        {
+
+            imgr[1].style.display="block"
+             imgr[0].style.display="none"
+        }
+        }
+
+
+         function valphno(ipr)
+        {
+            if(/^[6-9][0-9]{9}$/.test(ipr.value))
+        {
+            imgr[2].style.display="block"
+             imgr[3].style.display="none"
+        }
+        else
+        {
+
+            imgr[3].style.display="block"
+             imgr[2].style.display="none"
+        }
+        }
+
+          function valemail(ipr)
+        {
+            if(/^[a-z0-9]+[.]?[a-z0-9]+@[a-z]{3,}[.](com|in|org|asia|co.in|edu)$/i.test(ipr.value))
+        {
+            imgr[4].style.display="block"
+             imgr[5].style.display="none"
+        }
+        else
+        {
+
+            imgr[5].style.display="block"
+             imgr[4].style.display="none"
+        }
+        }
+    </script>
+</body>
+</html>
