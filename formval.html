@@ -13,6 +13,13 @@
             width: 20px;
             height: 20px;
         }
+        .red{
+            color:red;
+        }
+        .green
+        {
+            color: green;
+        }
     </style>
 </head>
 <body>
@@ -35,20 +42,39 @@
         <img src="x.jpg" style="display: none;"/>
 
     </div>
+     <div class="con">
+        <input type="text" placeholder="Enter password" onkeyup="checkcon(this)" onblur="valpwd(this)" />
+        <img src="tk.jpg" style="display: none;"/>
+        <img src="x.jpg" style="display: none;"/>
+    </div>
+    <p>Starts with Uppercase</p>
+    <p>lower case alphabet req</p>
+    <p>Digit req</p>
+    <p>any symbol from @#$*^</p>
+    <p>Spaces not allowed</p>
+    <p>length >=8</p>
+
+    <button onclick="add()">adddata</button>
     <script>
         let imgr=document.getElementsByTagName("img")
+        let pr=document.getElementsByTagName("p")
+        let f=true
+        let arr=[false,false,false,false]
         function valuid(ipr)
         {
             if(/^[A-Z][a-zA-Z0-9]{4,}$/.test(ipr.value))
         {
             imgr[0].style.display="block"
              imgr[1].style.display="none"
+             arr[0]=true
+             
         }
         else
         {
 
             imgr[1].style.display="block"
              imgr[0].style.display="none"
+             arr[0]=false
         }
         }
 
@@ -59,12 +85,14 @@
         {
             imgr[2].style.display="block"
              imgr[3].style.display="none"
+             arr[1]=true
         }
         else
         {
 
             imgr[3].style.display="block"
              imgr[2].style.display="none"
+             arr[1]=false
         }
         }
 
@@ -74,13 +102,101 @@
         {
             imgr[4].style.display="block"
              imgr[5].style.display="none"
+             arr[2]=true
         }
         else
         {
 
             imgr[5].style.display="block"
              imgr[4].style.display="none"
+             arr[2]=false
         }
+        }
+        let checkcon=(inp)=>{
+            let s=inp.value
+            f=true
+            if(/^[A-Z]/.test(s))
+        {
+            pr[0].className="green"
+            
+        }
+        else{
+             pr[0].className="red"
+            f=false
+        }
+         if(/[a-z]+/.test(s))
+        {
+            pr[1].className="green"
+            
+        }
+        else{
+             pr[1].className="red"
+            f=false
+        }
+         if(/[0-9]+/.test(s))
+        {
+            pr[2].className="green"
+            
+        }
+        else{
+             pr[2].className="red"
+            f=false
+        }
+         if(/[@#$^*]+/.test(s))
+        {
+            pr[3].className="green"
+            
+        }
+        else{
+             pr[3].className="red"
+            f=false
+        }
+
+         if(s.length>=8)
+        {
+            pr[5].className="green"
+            
+        }
+        else{
+             pr[5].className="red"
+            f=false
+        }
+         if(/^\S*$/.test(s))
+        {
+            pr[4].className="green"
+            
+        }
+        else{
+             pr[4].className="red"
+            f=false
+        }
+
+
+        }
+        let valpwd=(ipr)=>{
+            if(f&&ipr.value.length>0)
+        {
+            imgr[6].style.display="block"
+             imgr[7].style.display="none"
+             arr[3]=true
+        }
+        else{
+            imgr[7].style.display="block"
+             imgr[6].style.display="none"
+             arr[3]=false
+        }
+
+        }
+
+        let add=()=>{
+            if(arr.reduce((prev,cur)=>prev&&cur))
+        {
+            alert("data is valid")
+        }
+        else{
+            alert("not valid")
+        }
+
         }
     </script>
 </body>
